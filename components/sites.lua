@@ -421,6 +421,19 @@ function Sites.site.updateCalculated(site, amount)
         for _, chunk in pairs(site.chunks) do amount = amount + chunk.amount end
     end
 
+    if amount <= 0 then
+        site.calculated = {
+            updated_at = game.tick,
+            amount = 0,
+            rate = 0,
+            percent = 0,
+            estimated_depletion = 0,
+            last_amount = 0,
+            last_amount_tick = game.tick - 1,
+        }
+        return
+    end
+
     local lastAmount = amount
     local lastAmountTick = 0
     local rate = 0
